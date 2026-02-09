@@ -1,20 +1,20 @@
-import { NgModule, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-
-import { AppRoutingModule } from './app-routing-module';
-import { App } from './app';
+import { CommonModule } from '@angular/common'; // Aquí reside 'number' y 'date'
+import { AppComponent } from './app.component';
+import { CryptoDataService } from './core/services/crypto-data.service';
+import { HighlightChangeDirective } from './highlight-change.directive';
 
 @NgModule({
   declarations: [
-    App
+    AppComponent, 
+    HighlightChangeDirective
   ],
   imports: [
     BrowserModule,
-    AppRoutingModule
+    CommonModule
   ],
-  providers: [
-    provideBrowserGlobalErrorListeners(),
-  ],
-  bootstrap: [App]
+  providers: [CryptoDataService],
+  bootstrap: [AppComponent]
 })
 export class AppModule { }

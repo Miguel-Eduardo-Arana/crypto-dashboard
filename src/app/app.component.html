@@ -1,0 +1,83 @@
+<div class="dashboard-container">
+  <header class="metrics-grid">
+    <div class="metric-card edomercado">
+      <h3>Estado del Mercado</h3>
+      <p class="value">ACTIVO</p>
+      <span class="subtext">5 Activos en Monitoreo</span>
+    </div>
+
+    <div class="metric-card topcripto">
+      <h3>Top Performer</h3>
+      <p class="value">{{ topPerformer() }}</p>
+      <span class="subtext">Líder del Mercado</span>
+    </div>
+
+    <div class="metric-card frecuencia">
+      <h3>Frecuencia</h3>
+      <p class="value">1000 ms</p>
+      <span class="subtext">Actualización en vivo</span>
+    </div>
+
+    <div class="metric-card fechahora">
+      <h3>Fecha y Hora</h3>
+      <div class="datetime-display">
+        <div class="time-value">{{ currentTime() | date:'dd/MM/yyyy' }}</div>
+        <div class="time-value">{{ currentTime() | date:'HH:mm:ss' }}</div>
+      </div>
+      <span class="subtext" style="color: var(--accent-blue)">VET (Venezuela)</span>
+    </div>
+  </header>
+
+  <div class="alert-config">
+    <label for="threshold">Umbral de Alerta (USD): </label>
+    <input 
+      id="threshold" 
+      type="number" 
+      [value]="priceThreshold()" 
+      (input)="updateThreshold($event)"
+      class="threshold-input"
+    />
+    <span class="subtext">Activos sobre ${{ priceThreshold() | number }} resaltados</span>
+  </div>
+
+  <main class="crypto-table-container">
+    <table class="crypto-table">
+      <thead>
+        <tr>
+          <th>Activo</th>
+          <th>Precio (USD)</th>
+          <th>Cambio (24h)</th>
+          <th>Volatilidad (Worker)</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (crypto of pricesSignal() | keyvalue; track crypto.key) {
+          <tr [class.alert-row]="highValueAssets()[$any(crypto.key)]">
+            <td class="asset-name">
+              <div class="symbol-icon-container">
+                <img [src]="'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/32/color/' + $any(crypto.key).toLowerCase() + '.png'" class="crypto-logo" alt="">
+              </div>
+              <strong>{{ crypto.key }}</strong>
+            </td>
+            
+            <td class="asset-price" [appHighlightChange]="$any(crypto.value)">
+              ${{ $any(crypto.value) | number:'1.2-2' }}
+            </td>
+
+            <td [class.pos]="(changes()[$any(crypto.key)] || 0) >= 0" 
+                [class.neg]="(changes()[$any(crypto.key)] || 0) < 0">
+              {{ (changes()[$any(crypto.key)] || 0) | number:'1.2-4' }}%
+            </td>
+
+            <td style="color: var(--accent-purple)">
+              {{ workerStats()[$any(crypto.key)]?.volatility || 'Calculando...' }}
+            </td>
+
+            <td><span class="live-indicator">● LIVE</span></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </main>
+</div>

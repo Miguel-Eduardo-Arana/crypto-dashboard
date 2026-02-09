@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "crypto-dashboard": {
+    "crypto-monitor": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -68,10 +68,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "crypto-dashboard:build:production"
+              "buildTarget": "crypto-monitor:build:production"
             },
             "development": {
-              "buildTarget": "crypto-dashboard:build:development"
+              "buildTarget": "crypto-monitor:build:development"
             }
           },
           "defaultConfiguration": "development"
